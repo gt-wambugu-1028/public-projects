@@ -120,7 +120,7 @@ Some tools are still fetched at build time and are not pinned: `lazydocker`, Rus
 - The `ENV` block is critical because it gives npm a user-owned global prefix and puts the npm, cargo and uv bin directories on `PATH`, so non-root installs work without `sudo` and the installed tools can be found.
 - `--no-cache` is the default for `uv tool install` (and the npm cache is cleaned) so download caches are not stored in the image layers, keeping the image smaller.
 - User-level installs run in the same order as the `INSTALL_*` build args: pnpm, Rust, `uv` tools (including JupyterLab), Claude Code and codeburn, caveman, graphifyy. caveman needs Claude Code, so it stays after it.
-- Each install is skipped when its build arg is `false` (for example Rust, which is off by default, leaves no toolchain in the image). pnpm, Claude Code, codeburn and caveman are also skipped if Node is not installed.
+- Each install is skipped when its build arg is `false` (for example `INSTALL_RUST=false` leaves no Rust toolchain in the image; every option is on by default). pnpm, Claude Code, codeburn and caveman are also skipped if Node is not installed.
 
 ### Previous setup
 
