@@ -16,6 +16,7 @@ Some tools are still fetched at build time and are not pinned: `lazydocker`, Rus
 - [Dev Container JSON Reference](https://containers.dev/implementors/json_reference/)
 - [Zed Dev Containers](https://zed.dev/docs/dev-containers)
 - [Official Dev Container Features](https://github.com/devcontainers/features/tree/main/src)
+- [Docker Image BEST Practices](https://youtu.be/4EeDdXNdP-A?si=yU-w6wCaSoenDKqM)
 
 ## Requirements
 
@@ -118,6 +119,8 @@ Some tools are still fetched at build time and are not pinned: `lazydocker`, Rus
 - `lazydocker` is not in the Ubuntu repositories, so it is installed separately from GitHub releases. The `RUN` block picks the binary for the CPU architecture, resolves the latest release tag, downloads and installs it to `/usr/local/bin`, and only warns if any step fails.
 - The `ENV` block is critical because it gives npm a user-owned global prefix and puts the npm, cargo and uv bin directories on `PATH`, so non-root installs work without `sudo` and the installed tools can be found.
 - `--no-cache` is the default for `uv tool install` (and the npm cache is cleaned) so download caches are not stored in the image layers, keeping the image smaller.
+- User-level installs run in the same order as the `INSTALL_*` build args: pnpm, Rust, `uv` tools (including JupyterLab), Claude Code and codeburn, caveman, graphifyy. caveman needs Claude Code, so it stays after it.
+- Each install is skipped when its build arg is `false` (for example Rust, which is off by default, leaves no toolchain in the image). pnpm, Claude Code, codeburn and caveman are also skipped if Node is not installed.
 
 ### Previous setup
 
